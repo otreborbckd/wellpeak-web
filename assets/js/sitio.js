@@ -64,6 +64,19 @@
     });
   });
 
+  /* 4b. Botones "Cotizar": preseleccionan el servicio en el formulario */
+  document.querySelectorAll("[data-interes]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var v = a.getAttribute("data-interes");
+      document.querySelectorAll("input[name=interes]").forEach(function (x) {
+        if (x.value === v) { x.checked = true; x.parentNode.classList.add("is-pre"); }
+      });
+    });
+  });
+  /* 4c. Preselección por dirección: index.html?servicio=...#contacto */
+  var q = new URLSearchParams(location.search).get("servicio");
+  if (q) document.querySelectorAll("input[name=interes]").forEach(function (x) { if (x.value === q) { x.checked = true; x.parentNode.classList.add("is-pre"); } });
+
   /* 5. Formulario de contacto */
   var form = document.getElementById("form-contacto");
   if (!form) return;

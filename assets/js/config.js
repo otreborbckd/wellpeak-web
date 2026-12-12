@@ -11,8 +11,8 @@
 window.WELLPEAK_CONFIG = {
 
   /* Datos de contacto */
-  telefono:   "",        // Ejemplo: "+52 55 1234 5678"
-  correo:     "",        // Ejemplo: "contacto@wellpeak.com.mx"
+  telefono:   "",        // Se deja vacío: el contacto es por WhatsApp
+  correo:     "contacto@wellpeak.com.mx",
   whatsapp:   "525527360492", // Solo números con lada de país. Ejemplo: "5215512345678"
   direccion:  "",        // Ejemplo: "Ciudad de México, México"
   horario:    "",        // Ejemplo: "Lunes a viernes, 9:00 a 18:00 h"
@@ -32,9 +32,9 @@ window.WELLPEAK_CONFIG = {
      Ejemplo: "https://NOMBRE-DEL-BUCKET.s3.amazonaws.com/descargas/folleto-programas-pulse.pdf"
      Mientras estén vacías, la sección de descargas no se muestra. */
   descargas: {
-    folleto:    "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/folleto-programas-pulse.pdf",
-    proceso:    "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/proceso-wellpeak.pdf",
-    infografia: "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/infografia-proceso-wellpeak.pdf"
+    folleto:    "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/folleto-programas-pulse.pdf",      // descargas/folleto-programas-pulse.pdf
+    proceso:    "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/proceso-wellpeak.pdf",      // descargas/proceso-wellpeak.pdf
+    infografia: "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/infografia-proceso-wellpeak.pdf"       // descargas/infografia-proceso-wellpeak.pdf
   },
 
   /* Formulario de contacto: dirección del servicio en el servidor EC2 */

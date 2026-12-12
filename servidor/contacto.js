@@ -72,7 +72,7 @@ const server = http.createServer((req, res) => {
 
     const f = {};
     for (const k of Object.keys(LIM)) f[k] = limpiar(d[k], LIM[k]);
-    const interes = Array.isArray(d.interes) ? d.interes.slice(0, 10).map(x => limpiar(x, 60)).filter(Boolean) : [];
+    const interes = Array.isArray(d.interes) ? d.interes.slice(0, 20).map(x => limpiar(x, 60)).filter(Boolean) : [];
     if (!f.nombre || !f.empresa || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo))
       return responder(res, 400, { error: "Revisa tu nombre, empresa y correo electrónico." }, origen);
     if (d.acepto !== true)
