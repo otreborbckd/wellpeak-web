@@ -126,8 +126,12 @@ const server = http.createServer((req, res) => {
     if (d.acepto !== true)
       return responder(res, 400, { error: "Es necesario aceptar el Aviso de privacidad." }, origen);
 
+    /* Casilla opcional. "Sin dato" = la página del visitante no envió la respuesta (versión anterior en caché) */
+    const novedades = d.novedades === true ? "Sí" : d.novedades === false ? "No" : "Sin dato";
+
     const filas = [["Nombre", f.nombre], ["Empresa", f.empresa], ["Cargo", f.cargo], ["Colaboradores", f.colaboradores],
-      ["Correo", f.correo], ["Teléfono", f.telefono], ["Le interesa", interes.join(", ")], ["Mensaje", f.mensaje]];
+      ["Correo", f.correo], ["Teléfono", f.telefono], ["Le interesa", interes.join(", ")], ["Mensaje", f.mensaje],
+      ["Acepta el Aviso de privacidad", "Sí"], ["Quiere recibir novedades", novedades]];
     const texto = filas.map(([a, b]) => `${a}: ${b || "-"}`).join("\n") + `\n\nFecha: ${new Date().toISOString()}`;
     const htmlCorreo = `<h2 style="font-family:Arial">Nueva solicitud desde wellpeak.com.mx</h2><table style="font-family:Arial;font-size:14px;border-collapse:collapse">` +
       filas.map(([a, b]) => `<tr><td style="padding:6px 12px;font-weight:bold;vertical-align:top">${esc(a)}</td><td style="padding:6px 12px;white-space:pre-wrap">${esc(b || "-")}</td></tr>`).join("") + `</table>`;
@@ -142,7 +146,7 @@ const server = http.createServer((req, res) => {
         ReplyToAddresses: [f.correo],
         Content: { Simple: { Subject: { Data: asunto, Charset: "UTF-8" }, Body: { Text: { Data: texto, Charset: "UTF-8" }, Html: { Data: htmlCorreo, Charset: "UTF-8" } } } }
       });
-      console.log(`Correo aceptado por SES: ${(envio && envio.MessageId) || "sin id"} · interés: ${interes.join(", ").replace(/\s+/g, " ") || "-"}`);
+      console.log(`Correo aceptado por SES: ${(envio && envio.MessageId) || "sin id"} · interés: ${interes.join(", ").replace(/\s+/g, " ") || "-"} · novedades: ${novedades}`);
       const guiaEnviada = interes.includes("jornada-2027") ? await enviarGuia(f.correo) : false;
       return responder(res, 200, { ok: true, guia: guiaEnviada }, origen);
     } catch (e) {

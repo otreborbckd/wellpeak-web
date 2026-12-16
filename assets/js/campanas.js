@@ -108,7 +108,8 @@
       var datos = {
         nombre: v("nombre"), empresa: v("empresa"), cargo: v("cargo"), colaboradores: v("colaboradores"),
         correo: v("correo"), telefono: v("telefono"), mensaje: "Registro desde " + location.pathname,
-        sitio_web: v("sitio_web"), interes: [f.getAttribute("data-registro")], acepto: true
+        sitio_web: v("sitio_web"), interes: [f.getAttribute("data-registro")], acepto: true,
+        novedades: !!(f.elements.novedades && f.elements.novedades.checked)
       };
       fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })

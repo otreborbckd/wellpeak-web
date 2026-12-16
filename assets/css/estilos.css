@@ -184,7 +184,9 @@ legend{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:8px}
 .opt{flex-direction:row!important;align-items:center;gap:8px!important;background:var(--cream);border-radius:30px;padding:8px 14px;cursor:pointer;font-weight:400!important}
 .opt input{width:auto;accent-color:var(--gold3)}
 .consent{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-weight:400!important}
-.consent input{width:auto;margin-top:4px;accent-color:var(--gold3)}
+.consent input{width:auto;flex-shrink:0;margin-top:4px;accent-color:var(--gold3)}
+.aviso-corto{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.aviso-corto a{text-decoration:underline;overflow-wrap:anywhere}
 .hp{position:absolute!important;left:-9999px}
 .form .btn{align-self:flex-start}
 .form-msg{margin:0;font-size:15px;min-height:1.2em}

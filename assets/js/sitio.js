@@ -95,6 +95,7 @@
     ["nombre", "empresa", "cargo", "colaboradores", "correo", "telefono", "mensaje", "sitio_web"].forEach(function (n) { data[n] = form.elements[n].value.trim(); });
     data.interes = Array.prototype.map.call(form.querySelectorAll("input[name=interes]:checked"), function (x) { return x.value; });
     data.acepto = true;
+    data.novedades = !!(form.elements.novedades && form.elements.novedades.checked);
     btn.disabled = true; say("Enviando…", true);
     fetch((C.formulario && C.formulario.endpoint) || "/api/contacto", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)

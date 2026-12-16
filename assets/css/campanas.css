@@ -62,7 +62,7 @@
 .lp-form input,.lp-form select{height:46px;border:1px solid var(--line,#E8DCC6);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
 .lp-form .full{grid-column:1/-1}
 .lp-form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5}
-.lp-form .check input{width:18px;height:18px;margin-top:2px}
+.lp-form .check input{flex-shrink:0;width:18px;height:18px;margin-top:2px}
 .lp-form .btn{justify-self:start;border:0;cursor:pointer;white-space:nowrap}
 .lp-msg{grid-column:1/-1;margin:0;font-size:14px;color:#9b2c1c}
 .lp-ok{background:var(--paper,#FBF9F4);border:1px solid var(--line,#E8DCC6);border-radius:var(--r,16px);padding:32px;color:var(--text,#3D372E)}
