@@ -90,12 +90,13 @@ const server = http.createServer((req, res) => {
     if (PRUEBA) { console.log("[MODO_PRUEBA] Solicitud recibida:\n" + texto); return responder(res, 200, { ok: true }, origen); }
     if (!DESDE || !PARA.length) { console.error("Faltan CORREO_DESDE o CORREO_PARA"); return responder(res, 500, { error: "El formulario aún no está configurado. Escríbenos por correo." }, origen); }
     try {
-      await ses({
+      const envio = await ses({
         FromEmailAddress: DESDE,
         Destination: { ToAddresses: PARA },
         ReplyToAddresses: [f.correo],
         Content: { Simple: { Subject: { Data: asunto, Charset: "UTF-8" }, Body: { Text: { Data: texto, Charset: "UTF-8" }, Html: { Data: htmlCorreo, Charset: "UTF-8" } } } }
       });
+      console.log(`Correo aceptado por SES: ${(envio && envio.MessageId) || "sin id"} · interés: ${interes.join(", ").replace(/\s+/g, " ") || "-"}`);
       return responder(res, 200, { ok: true }, origen);
     } catch (e) {
       console.error("Error al enviar con SES:", e && e.message);
