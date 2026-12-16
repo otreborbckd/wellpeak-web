@@ -1,0 +1,92 @@
+/* ============================================================
+   WellPeak · Carrusel de campañas + landings (campanas.css)
+   Se carga DESPUÉS de estilos.css. Usa sus variables (--ink, --gold…)
+   y sus clases (.wrap, .btn, .btn-gold, .btn-ghost, .eyebrow).
+   ============================================================ */
+
+/* ---------- Carrusel bajo el menú principal ---------- */
+.camp{position:relative;background:var(--ink,#14120E);color:var(--light,#F7F2E8);overflow:hidden;border-bottom:1px solid rgba(201,163,91,.25)}
+.camp[hidden]{display:none}
+.camp-track{position:relative;height:clamp(480px,58vh,540px)}
+.camp-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.camp-slide.is-on{opacity:1;visibility:visible}
+.camp-bg{position:absolute;inset:0}
+.camp-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.camp-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,14,.96) 0%,rgba(20,18,14,.9) 38%,rgba(20,18,14,.35) 72%,rgba(20,18,14,.15) 100%)}
+.camp-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:1180px;margin:0 auto;padding:24px 24px 92px}
+.camp-in .eyebrow{margin:0}
+.camp-tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink,#14120E);background:var(--gold2,#E0BB6C);padding:6px 14px;border-radius:40px}
+.camp h2{margin:0;max-width:640px;font-size:clamp(30px,4vw,48px);line-height:1.12;font-weight:700;color:var(--light,#F7F2E8)}
+.camp h2 em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;color:var(--gold2,#E0BB6C)}
+.camp-text{margin:0;max-width:540px;font-size:17px;line-height:1.6;color:var(--lighttext,#CFC8BA)}
+.camp-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.camp-nav{position:absolute;left:0;right:0;bottom:26px;z-index:2}
+.camp-nav-in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px}
+.camp-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(224,187,108,.55);background:rgba(20,18,14,.4);color:var(--gold2,#E0BB6C);display:grid;place-items:center;cursor:pointer}
+.camp-arrow:hover,.camp-arrow:focus-visible{background:var(--gold2,#E0BB6C);color:var(--ink,#14120E)}
+.camp-dots{display:flex;gap:4px}
+.camp-dot{width:28px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.camp-dot::before{content:"";width:22px;height:4px;border-radius:4px;background:rgba(224,187,108,.35);transition:background .3s}
+.camp-dot[aria-current="true"]::before{background:var(--gold2,#E0BB6C)}
+.camp-pause{margin-left:6px;font:inherit;font-size:13px;color:var(--gold2,#E0BB6C);background:none;border:0;cursor:pointer;min-height:44px;padding:0 4px}
+
+@media (max-width:760px){
+  .camp-track{height:560px}
+  .camp-bg::after{background:linear-gradient(0deg,rgba(20,18,14,.97) 0%,rgba(20,18,14,.9) 55%,rgba(20,18,14,.35) 100%)}
+  .camp-in{justify-content:flex-end;padding-bottom:96px}
+  .camp-text{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.camp-slide{transition:none}}
+
+/* ---------- Landings (jornada-2027.html, empresas-fundadoras.html) ---------- */
+.lp-hero{background:var(--ink,#14120E);color:var(--light,#F7F2E8)}
+.lp-hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:88px;padding-bottom:96px}
+.lp-hero h1{color:var(--light,#F7F2E8);margin:0 0 20px;font-size:clamp(36px,5vw,58px);line-height:1.1}
+.lp-hero h1 em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;color:var(--gold2,#E0BB6C)}
+.lp-hero .lead{color:var(--lighttext,#CFC8BA);max-width:600px}
+.lp-photo{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;border:1px solid rgba(201,163,91,.35)}
+.lp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-pills{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 26px;padding:0;list-style:none}
+.lp-pills li{border:1px solid rgba(224,187,108,.5);color:var(--gold2,#E0BB6C);font-size:15px;font-weight:500;padding:9px 16px;border-radius:40px}
+.lp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:32px}
+.lp-card{background:#fff;border:1px solid var(--line,#E8DCC6);border-radius:var(--r,16px);padding:28px}
+.lp-card b{display:block;font-size:38px;line-height:1.1;color:var(--gold3,#8A6424);margin-bottom:8px}
+.lp-card h3{margin:0 0 8px;font-size:18px;color:var(--ink,#14120E)}
+.lp-card p{margin:0;font-size:15px;line-height:1.55}
+.lp-reg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.lp-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.lp-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:16px;line-height:1.55}
+.lp-note{font-size:13px;line-height:1.5;color:var(--muted,#6B6253);margin-top:18px}
+.lp-form{background:var(--paper,#FBF9F4);border:1px solid var(--line,#E8DCC6);border-radius:var(--r,16px);padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;color:var(--text,#3D372E)}
+.lp-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--ink,#14120E)}
+.lp-form input,.lp-form select{height:46px;border:1px solid var(--line,#E8DCC6);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.lp-form .full{grid-column:1/-1}
+.lp-form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5}
+.lp-form .check input{width:18px;height:18px;margin-top:2px}
+.lp-form .btn{justify-self:start;border:0;cursor:pointer;white-space:nowrap}
+.lp-msg{grid-column:1/-1;margin:0;font-size:14px;color:#9b2c1c}
+.lp-ok{background:var(--paper,#FBF9F4);border:1px solid var(--line,#E8DCC6);border-radius:var(--r,16px);padding:32px;color:var(--text,#3D372E)}
+.lp-ok[hidden]{display:none}
+.lp-ok h3{margin:0 0 8px;font-size:24px;color:var(--ink,#14120E)}
+.lp-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.lp-tool{border-radius:14px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.lp-tool b{font-size:16px}.lp-tool span{font-size:13px}
+.lp-tool.dark{background:var(--ink,#14120E);color:var(--light,#F7F2E8)}
+.lp-tool.gold{background:var(--gold2,#E0BB6C);color:var(--ink,#14120E)}
+/* Landing Empresas Fundadoras: colores invertidos (dorado con negro) */
+.lp-gold{background:var(--gold2,#E0BB6C);color:var(--ink,#14120E)}
+.lp-gold .lp-hero-in{padding-top:72px;padding-bottom:84px}
+.lp-badge{display:inline-block;background:var(--ink,#14120E);color:var(--gold2,#E0BB6C);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:40px;margin-bottom:22px}
+.lp-hero.lp-gold h1{color:var(--ink,#14120E);font-size:clamp(46px,6.6vw,88px);line-height:1;letter-spacing:-.01em;margin:0 0 14px}
+.lp-hero.lp-gold h1 em{color:var(--ink,#14120E)}
+.lp-sub{margin:0 0 18px;font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--ink,#14120E)}
+.lp-hero.lp-gold .lead{color:#3B3020}
+.lp-gold .lp-pills li{border-color:rgba(20,18,14,.45);color:var(--ink,#14120E);font-weight:600}
+.lp-btn-ink{background:var(--ink,#14120E);color:var(--gold2,#E0BB6C)}
+.lp-btn-ink:hover{background:#2a251d;color:var(--gold2,#E0BB6C)}
+.lp-gold .lp-photo{border:6px solid var(--ink,#14120E)}
+@media (max-width:860px){
+  .lp-hero-in,.lp-reg{grid-template-columns:1fr}
+  .lp-photo{max-width:360px}
+  .lp-form{grid-template-columns:1fr}
+}

@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lora:ital,wght@1,400;1,500&display=swap">
 <link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/campanas.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WellPeak","url":"https://wellpeak.com.mx/","logo":"https://wellpeak.com.mx/assets/img/wellpeak-logo.png","description":"Proceso de bienestar y desarrollo organizacional con diagnóstico 360°, programas a la medida, eventos presenciales y la app PULSE.","areaServed":"MX"}
 </script>
@@ -43,6 +44,8 @@
     </nav>
   </div>
 </header>
+
+<section id="campanas" class="camp" aria-label="Campañas WellPeak" aria-roledescription="carrusel" hidden></section>
 
 <main id="contenido">
 
@@ -430,7 +433,7 @@
         <label>Correo electrónico*<input type="email" name="correo" autocomplete="email" required maxlength="160"></label>
         <label>Teléfono o WhatsApp<input type="tel" name="telefono" autocomplete="tel" maxlength="40"></label>
       </div>
-      <fieldset><legend>¿Qué servicio te interesa?</legend><div class="opts"><label class="opt"><input type="checkbox" name="interes" value="Diagnóstico organizacional"><span>Diagnóstico organizacional</span></label><label class="opt"><input type="checkbox" name="interes" value="Conferencias y talleres"><span>Conferencias y talleres</span></label><label class="opt"><input type="checkbox" name="interes" value="Cursos en la app PULSE"><span>Cursos en la app PULSE</span></label><label class="opt"><input type="checkbox" name="interes" value="Proceso integral"><span>Proceso integral</span></label><label class="opt"><input type="checkbox" name="interes" value="Programas para el sector salud"><span>Programas para el sector salud</span></label></div><p class="opts-title">Temas de interés (opcional)</p><div class="opts"><label class="opt"><input type="checkbox" name="interes" value="Mente y emociones"><span>Mente y emociones</span></label><label class="opt"><input type="checkbox" name="interes" value="Cuerpo y energía"><span>Cuerpo y energía</span></label><label class="opt"><input type="checkbox" name="interes" value="Bienestar financiero"><span>Bienestar financiero</span></label><label class="opt"><input type="checkbox" name="interes" value="Relaciones y cultura"><span>Relaciones y cultura</span></label><label class="opt"><input type="checkbox" name="interes" value="Desarrollo y desempeño"><span>Desarrollo y desempeño</span></label><label class="opt"><input type="checkbox" name="interes" value="Cambio y futuro del trabajo"><span>Cambio y futuro del trabajo</span></label></div></fieldset>
+      <fieldset><legend>¿Qué servicio te interesa?</legend><div class="opts"><label class="opt"><input type="checkbox" name="interes" value="Diagnóstico organizacional"><span>Diagnóstico organizacional</span></label><label class="opt"><input type="checkbox" name="interes" value="Conferencias y talleres"><span>Conferencias y talleres</span></label><label class="opt"><input type="checkbox" name="interes" value="Cursos en la app PULSE"><span>Cursos en la app PULSE</span></label><label class="opt"><input type="checkbox" name="interes" value="Proceso integral"><span>Proceso integral</span></label><label class="opt"><input type="checkbox" name="interes" value="Programas para el sector salud"><span>Programas para el sector salud</span></label><label class="opt"><input type="checkbox" name="interes" value="cursos-a-la-medida"><span>Cursos a la medida para mi empresa</span></label><label class="opt"><input type="checkbox" name="interes" value="empresas-fundadoras-2027"><span>Empresas Fundadoras 2027</span></label></div><p class="opts-title">Temas de interés (opcional)</p><div class="opts"><label class="opt"><input type="checkbox" name="interes" value="Mente y emociones"><span>Mente y emociones</span></label><label class="opt"><input type="checkbox" name="interes" value="Cuerpo y energía"><span>Cuerpo y energía</span></label><label class="opt"><input type="checkbox" name="interes" value="Bienestar financiero"><span>Bienestar financiero</span></label><label class="opt"><input type="checkbox" name="interes" value="Relaciones y cultura"><span>Relaciones y cultura</span></label><label class="opt"><input type="checkbox" name="interes" value="Desarrollo y desempeño"><span>Desarrollo y desempeño</span></label><label class="opt"><input type="checkbox" name="interes" value="Cambio y futuro del trabajo"><span>Cambio y futuro del trabajo</span></label></div></fieldset>
       <label>Mensaje<textarea name="mensaje" rows="4" maxlength="2000" placeholder="Cuéntanos brevemente qué te gustaría lograr."></textarea></label>
       <label class="hp" aria-hidden="true">No llenar<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
       <label class="consent"><input type="checkbox" name="acepto" required><span>He leído y acepto el <a href="aviso-de-privacidad.html" target="_blank">Aviso de privacidad</a>.*</span></label>
@@ -464,5 +467,6 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/sitio.js"></script>
+<script src="assets/js/campanas.js"></script>
 </body>
 </html>

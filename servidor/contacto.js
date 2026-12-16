@@ -73,7 +73,9 @@ const server = http.createServer((req, res) => {
     const f = {};
     for (const k of Object.keys(LIM)) f[k] = limpiar(d[k], LIM[k]);
     const interes = Array.isArray(d.interes) ? d.interes.slice(0, 20).map(x => limpiar(x, 60)).filter(Boolean) : [];
-    if (!f.nombre || !f.empresa || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo))
+    /* En la landing de Jornada 2027 la empresa es opcional */
+    const empresaOpcional = interes.includes("jornada-2027");
+    if (!f.nombre || (!f.empresa && !empresaOpcional) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo))
       return responder(res, 400, { error: "Revisa tu nombre, empresa y correo electrónico." }, origen);
     if (d.acepto !== true)
       return responder(res, 400, { error: "Es necesario aceptar el Aviso de privacidad." }, origen);
@@ -83,7 +85,7 @@ const server = http.createServer((req, res) => {
     const texto = filas.map(([a, b]) => `${a}: ${b || "-"}`).join("\n") + `\n\nFecha: ${new Date().toISOString()}`;
     const htmlCorreo = `<h2 style="font-family:Arial">Nueva solicitud desde wellpeak.com.mx</h2><table style="font-family:Arial;font-size:14px;border-collapse:collapse">` +
       filas.map(([a, b]) => `<tr><td style="padding:6px 12px;font-weight:bold;vertical-align:top">${esc(a)}</td><td style="padding:6px 12px;white-space:pre-wrap">${esc(b || "-")}</td></tr>`).join("") + `</table>`;
-    const asunto = `Nueva solicitud WellPeak: ${f.empresa}`.slice(0, 150);
+    const asunto = `Nueva solicitud WellPeak: ${f.empresa || f.nombre}`.slice(0, 150);
 
     if (PRUEBA) { console.log("[MODO_PRUEBA] Solicitud recibida:\n" + texto); return responder(res, 200, { ok: true }, origen); }
     if (!DESDE || !PARA.length) { console.error("Faltan CORREO_DESDE o CORREO_PARA"); return responder(res, 500, { error: "El formulario aún no está configurado. Escríbenos por correo." }, origen); }

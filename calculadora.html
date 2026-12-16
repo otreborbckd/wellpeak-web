@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Tus turnos caben en 2027?</title>
+<meta name="claude:search" content="Calculadora gratuita de WellPeak para revisar si los turnos de una empresa caben en la jornada laboral de 2027 en México. La persona escribe horario de entrada y salida, descanso y días por semana, y ve al momento si el turno es diurno, mixto o nocturno, cuántas horas extra dobles y triples genera y si rebasa los límites. Diseño oscuro con dorado, como una ficha de reloj checador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: clara, de experto que ayuda, sin miedo ni venta.
+   IDEA: la tarjeta de un reloj checador: cada turno es una ficha con su carátula de 24 horas.
+   PICTURE: carátula de 24 h por turno, con la franja nocturna marcada y el turno en dorado.
+   COLOUR and TYPE: negro cálido y dorado WellPeak; Montserrat.
+   LAYOUT: título y año arriba; fichas de turno con entradas a la izquierda y resultado grande a la derecha; resumen al final. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#121110);--card:light-dark(#fffdf8,#1c1a17);--ink:light-dark(#1d1a15,#f2ece0);--mute:light-dark(#6c6457,#a79d8b);--line:light-dark(#e2d9c8,#34302a);--gold:light-dark(#9a7426,#d4ae62);--goldbg:light-dark(#f3e6c7,#3a2f1a);--night:light-dark(#dcd6ea,#2a2740);--ok:light-dark(#2f7a4a,#6fcf8f);--warn:light-dark(#a35a00,#f0a64a);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:8px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--gold);font-size:14px;margin-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+.lead{color:var(--mute);max-width:62ch;margin:14px 0 0}
+.year{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.year label{font-size:13px;color:var(--mute);font-weight:600}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16130e}
+.caps{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+</style>
+<header class="band top">
+  <div>
+    <div class="brand">WELLPEAK · CALCULADORA GRATUITA</div>
+    <h1>¿Tus turnos caben en la jornada de 2027?</h1>
+    <p class="lead">Escribe cada turno como lo trabajan hoy. La calculadora te dice si es diurno, mixto o nocturno, cuántas horas extra genera por semana y si pasa de algún límite de la ley.</p>
+  </div>
+  <div class="year">
+    <label id="ylab">Año a revisar</label>
+    <div class="seg" role="group" aria-labelledby="ylab" id="years"></div>
+    <div class="caps" id="caps"></div>
+  </div>
+</header>
+
+<style>
+.list{display:grid;gap:16px}
+.shift{background:var(--card);border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);overflow:hidden}
+.inp{padding:18px;display:grid;gap:12px;align-content:start;border-right:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f{display:grid;gap:4px}.f span{font-size:13px;color:var(--mute);font-weight:600}
+.f input,.f select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;width:100%}
+.f input:focus-visible,.f select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.name{font-weight:700;font-size:17px}
+.del{justify-self:start;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.out{padding:18px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.dial{width:150px;height:150px}
+.verdict{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.1}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--goldbg);color:var(--gold);margin-bottom:8px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.num{border-top:2px solid var(--line);padding-top:6px}
+.num b{display:block;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-size:13px;color:var(--mute)}
+.notes{margin:0;padding-left:18px;font-size:14px}
+.notes li{margin:3px 0}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.add button{min-height:44px;border-radius:10px;border:1px dashed var(--gold);background:transparent;color:var(--gold);font-weight:700;padding:0 14px;cursor:pointer}
+.add .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:4px}
+@media(max-width:900px){.shift{grid-template-columns:1fr}.inp{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:460px){.out{grid-template-columns:1fr;justify-items:start}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="band" style="padding-top:12px">
+  <div class="list" id="list"></div>
+  <div class="add"><span class="lbl">Agregar turno:</span><span id="presets"></span></div>
+</main>
+
+<style>
+.sum{background:#16130e;color:#f2ece0;border-radius:20px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.sum h2{font-size:clamp(24px,3vw,34px);color:#f2ece0}
+.sum p{color:#cfc5b2;margin:10px 0 0}
+.bars{display:grid;gap:10px;align-content:center}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:#d4ae62}
+.bar .t{background:#3a342a;border-radius:6px}
+.legal{font-size:13px;color:var(--mute);margin-top:18px;max-width:80ch}
+.cta{margin-top:14px;font-weight:700}.cta a{color:var(--gold)}
+@media(max-width:760px){.sum{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="sum">
+    <div><h2 id="sumT"></h2><p id="sumP"></p></div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <p class="legal">Herramienta informativa: no sustituye la asesoría de un abogado laboral. Se basa en el decreto de reforma a la Ley Federal del Trabajo publicado en el DOF el 1 de mayo de 2026 y en los límites diarios de la ley: jornada diurna de 6:00 a 20:00 (máximo 8 h), nocturna de 20:00 a 6:00 (máximo 7 h) y mixta cuando abarca ambas con menos de 3.5 h nocturnas (máximo 7.5 h). Lo que escribes se queda solo en tu navegador.</p>
+  <p class="cta">En WellPeak preparamos una guía práctica con 10 puntos que toda empresa debe revisar. Conoce más en <a href="https://wellpeak.com.mx" target="_blank" rel="noopener">wellpeak.com.mx</a></p>
+</section>
+
+<script>
+{
+const YEARS={2027:{w:46,d:9},2028:{w:44,d:10},2029:{w:42,d:11},2030:{w:40,d:12}};
+const PRE=[
+  {name:'Matutino',s:'06:00',e:'14:00',b:0,n:6},
+  {name:'Vespertino',s:'14:00',e:'22:00',b:0,n:6},
+  {name:'Nocturno',s:'22:00',e:'06:00',b:0,n:6},
+  {name:'Oficina',s:'09:00',e:'18:00',b:60,n:5}
+];
+const KEY='wp-calc-turnos-v1';
+let st={year:2027,shifts:PRE.slice(0,3).map(x=>({...x}))};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.shifts))st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mins=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):null};
+const fh=h=>{const r=Math.round(h*10)/10;return (Number.isInteger(r)?r:r.toFixed(1)).toString().replace('.',',')};
+
+function calc(sh,year){
+  const a=mins(sh.s),z0=mins(sh.e);if(a==null||z0==null)return null;
+  let z=z0<=a?z0+1440:z0;const span=(z-a)/60;
+  let night=0;for(let t=a;t<z;t++){const m=t%1440;if(m>=1200||m<360)night++;}
+  night/=60;const day=span-night;
+  const brk=Math.max(0,+sh.b||0)/60;const worked=Math.max(0,span-brk);
+  let type,max;
+  if(night===0){type='Diurno';max=8}else if(day===0||night>=3.5){type='Nocturno';max=7}else{type='Mixto';max=7.5}
+  const n=Math.min(7,Math.max(1,+sh.n||1));const Y=YEARS[year];
+  const dx=Math.max(0,worked-max);const week=worked*n;
+  const extra=Math.max(dx*n,week-Y.w);
+  const dob=Math.min(extra,Y.d),tri=Math.min(Math.max(0,extra-Y.d),4),over=Math.max(0,extra-Y.d-4);
+  const notes=[];let lvl=extra>0?1:0;
+  if(dx>0)notes.push(['warn',`Cada día pasa ${fh(dx)} h del máximo diario de ${fh(max)} h para un turno ${type.toLowerCase()}.`]);
+  if(week>Y.w)notes.push(['warn',`Suma ${fh(week)} h por semana; el máximo en ${year} es ${Y.w} h.`]);
+  if(tri>0)notes.push(['warn',`Pasa del tope de ${Y.d} h dobles: ${fh(tri)} h se pagan triples.`]);
+  if(over>0){lvl=2;notes.push(['bad',`Rebasa el máximo legal de horas extra por semana por ${fh(over)} h.`])}
+  if(worked>12){lvl=2;notes.push(['bad','Pasa de 12 horas en un día, contando las extra.'])}
+  if(dx>4){lvl=2;notes.push(['bad','Más de 4 horas extra en un día.'])}
+  if(dx>0&&n>4)notes.push(['warn',`Genera horas extra ${n} días a la semana; nuestra guía recomienda que no pasen de 4.`]);
+  if(week>60)notes.push(['bad','Más de 60 h por semana: si exportas o le vendes a marcas que auditan (SMETA), es un hallazgo.']);
+  if(!notes.length)notes.push(['ok','Cabe en los límites diario y semanal.']);
+  return {type,max,worked,night,n,week,extra,dob,tri,over,lvl,notes,a,z};
+}
+
+function dial(r){
+  const S=150,c=75,R=60,pt=(m,rr)=>{const g=(m/1440)*2*Math.PI-Math.PI/2;return [c+rr*Math.cos(g),c+rr*Math.sin(g)]};
+  const arc=(m1,m2,rr)=>{const [x1,y1]=pt(m1,rr),[x2,y2]=pt(m2,rr);const large=(m2-m1)>720?1:0;return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${rr} ${rr} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`};
+  let ticks='';for(let h=0;h<24;h+=6){const [x,y]=pt(h*60,R+10);ticks+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--mute)">${h}</text>`}
+  const col=r.lvl===2?'var(--bad)':'var(--gold)';
+  return `<svg class="dial" viewBox="0 0 ${S} ${S}" role="img" aria-label="Turno en la carátula de 24 horas"><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><path d="${arc(1200,1800,R)}" fill="none" stroke="var(--night)" stroke-width="14"/><path d="${arc(r.a,r.z,R)}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round"/>${ticks}<text x="${c}" y="${c-2}" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${fh(r.worked)} h</text><text x="${c}" y="${c+16}" text-anchor="middle" font-size="11" fill="var(--mute)">al día</text></svg>`;
+}
+
+const L=document.getElementById('list');
+function render(){
+  const Y=YEARS[st.year];
+  document.getElementById('years').innerHTML=Object.keys(YEARS).map(y=>`<button type="button" data-y="${y}" aria-pressed="${+y===+st.year}">${y}</button>`).join('');
+  document.getElementById('caps').textContent=`En ${st.year}: jornada máxima de ${Y.w} h por semana, hasta ${Y.d} h dobles y hasta 4 h triples.`;
+  const res=st.shifts.map(sh=>calc(sh,st.year));
+  L.innerHTML=st.shifts.map((sh,i)=>{const r=res[i];const v=!r?'Revisa el horario':r.lvl===2?'Rebasa un límite':r.lvl===1?'Genera horas extra':'Cabe en 2027';
+    const vc=!r?'':r.lvl===2?'bad':r.lvl===1?'warn':'ok';
+    return `<article class="shift" data-i="${i}">
+<div class="inp"><label class="f"><span>Nombre del turno</span><input class="name" data-k="name" value="${esc(sh.name)}" maxlength="40"></label>
+<div class="row"><label class="f"><span>Entrada</span><input type="time" data-k="s" value="${esc(sh.s)}"></label><label class="f"><span>Salida</span><input type="time" data-k="e" value="${esc(sh.e)}"></label></div>
+<div class="row"><label class="f"><span>Descanso no pagado (min)</span><input type="number" min="0" max="180" step="5" inputmode="numeric" data-k="b" value="${esc(sh.b)}"></label><label class="f"><span>Días por semana</span><select data-k="n">${[1,2,3,4,5,6,7].map(d=>`<option ${+sh.n===d?'selected':''}>${d}</option>`).join('')}</select></label></div>
+${st.shifts.length>1?`<button type="button" class="del" data-del="${i}">Quitar este turno</button>`:''}</div>
+<div class="out">${r?dial(r):''}<div><span class="tag">${r?`Turno ${r.type.toLowerCase()} · máx. ${fh(r.max)} h al día`:'—'}</span><div class="verdict ${vc}">${v}</div>
+${r?`<div class="nums"><div class="num"><b>${fh(r.week)} h</b><small>por semana</small></div><div class="num"><b>${fh(r.dob)} h</b><small>dobles</small></div><div class="num"><b>${fh(r.tri)} h</b><small>triples</small></div></div><ul class="notes">${r.notes.map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ul>`:'<p class="notes">Escribe la hora de entrada y de salida.</p>'}</div></div></article>`}).join('');
+  const ok=res.filter(r=>r&&r.lvl===0).length,w=res.filter(r=>r&&r.lvl===1).length,b=res.filter(r=>r&&r.lvl===2).length,t=res.filter(Boolean).length;
+  document.getElementById('sumT').textContent=t?(b?`${b} de ${t} turnos rebasan un límite en ${st.year}`:w?`${w} de ${t} turnos generan horas extra en ${st.year}`:`Tus ${t} turnos caben en ${st.year}`):'Agrega un turno';
+  document.getElementById('sumP').textContent=b||w?'Lo que genera horas extra todos los días se resuelve reorganizando turnos, no pagando extra para siempre. Prueba otro año: cada año la jornada baja dos horas hasta llegar a 40 en 2030.':'Revisa también los años siguientes: la jornada baja dos horas cada año hasta llegar a 40 en 2030.';
+  const tot=Math.max(1,t);
+  document.getElementById('bars').innerHTML=[['Caben',ok,'#6fcf8f'],['Generan extra',w,'#d4ae62'],['Rebasan límite',b,'#ff7a70']].map(([l,n,c])=>`<div class="bar"><span>${l}</span><span class="t"><i style="width:${(n/tot*100).toFixed(0)}%;background:${c}"></i></span><b>${n}</b></div>`).join('');
+  save();
+}
+document.getElementById('presets').innerHTML=PRE.map((p,i)=>`<button type="button" data-p="${i}">${p.name} ${p.s}–${p.e}</button>`).join(' ')+` <button type="button" data-p="x">Turno en blanco</button>`;
+document.getElementById('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){st.year=+b.dataset.y;render()}});
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p==='x'?{name:'Turno nuevo',s:'',e:'',b:0,n:5}:{...PRE[+b.dataset.p]};st.shifts.push(p);render();L.lastElementChild?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+L.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){st.shifts.splice(+b.dataset.del,1);render()}});
+L.addEventListener('change',e=>{const el=e.target.closest('[data-k]');if(!el)return;const i=+el.closest('[data-i]').dataset.i;st.shifts[i][el.dataset.k]=el.value;const id=document.activeElement&&document.activeElement.dataset.k;render();});
+L.addEventListener('input',e=>{const el=e.target.closest('[data-k="name"]');if(el){st.shifts[+el.closest('[data-i]').dataset.i].name=el.value;save()}});
+render();
+}
+</script>
+</body>
+</html>
