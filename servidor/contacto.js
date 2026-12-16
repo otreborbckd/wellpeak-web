@@ -10,6 +10,7 @@
      CORREO_DESDE    Remitente verificado en SES, ej. "WellPeak <no-responder@wellpeak.com.mx>"
      CORREO_PARA     Correo(s) que reciben las solicitudes, separados por comas
      ORIGEN          Dominio permitido, ej. https://wellpeak.com.mx
+     GUIA_URL        (Opcional) PDF que se adjunta a los registros de Jornada 2027
      MODO_PRUEBA     "1" = no envía correo; solo lo registra (para pruebas)
    ===================================================================== */
 "use strict";
@@ -20,6 +21,8 @@ const ORIGEN = (process.env.ORIGEN || "https://wellpeak.com.mx").split(",").map(
 const PRUEBA = process.env.MODO_PRUEBA === "1";
 const DESDE = process.env.CORREO_DESDE || "";
 const PARA = (process.env.CORREO_PARA || "").split(",").map(s => s.trim()).filter(Boolean);
+
+const GUIA_URL = process.env.GUIA_URL || "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/guia-jornada-2027.pdf";
 
 let ses = null;
 if (!PRUEBA) {
@@ -41,6 +44,49 @@ setInterval(() => { const a = Date.now(); for (const [k, v] of intentos) if (!v.
 const LIM = { nombre: 120, empresa: 160, cargo: 120, colaboradores: 40, correo: 160, telefono: 40, mensaje: 2000 };
 const limpiar = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n);
 const esc = (s) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Guía de Jornada 2027: se toma de S3 y se guarda en memoria 1 hora */
+let guia = null;
+async function obtenerGuia() {
+  if (guia && Date.now() - guia.fecha < 3600000) return guia.pdf;
+  const r = await fetch(GUIA_URL, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("S3 respondió " + r.status);
+  const pdf = new Uint8Array(await r.arrayBuffer());
+  if (Buffer.from(pdf.subarray(0, 5)).toString() !== "%PDF-") throw new Error("el archivo de S3 no es un PDF");
+  guia = { pdf, fecha: Date.now() };
+  return pdf;
+}
+
+/* Envía la guía a quien se registró. Si falla, el registro sigue siendo válido.
+   El texto es fijo (sin datos del formulario) para que no se use para enviar spam. */
+async function enviarGuia(correo) {
+  try {
+    const pdf = await obtenerGuia();
+    const texto = "Hola:\n\nGracias por registrarte. Te compartimos la guía práctica \"10 puntos para llegar listos al 1 de enero\", sobre la jornada laboral 2027.\n\n" +
+      "También puedes revisar tus turnos con la calculadora: https://wellpeak.com.mx/calculadora.html\n\n" +
+      "Si tienes dudas, responde a este correo.\n\nEquipo WellPeak\nhttps://wellpeak.com.mx\n\nRecibes este correo porque solicitaste la guía en wellpeak.com.mx. Si no fuiste tú, puedes ignorarlo.";
+    const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#3D372E;max-width:560px"><p>Hola:</p>
+<p>Gracias por registrarte. Te compartimos la guía práctica <b>10 puntos para llegar listos al 1 de enero</b>, sobre la jornada laboral 2027. La encuentras adjunta en PDF.</p>
+<p>También puedes revisar tus turnos con la <a href="https://wellpeak.com.mx/calculadora.html" style="color:#8A6424">calculadora</a>.</p>
+<p>Si tienes dudas, responde a este correo.</p><p>Equipo WellPeak<br><a href="https://wellpeak.com.mx" style="color:#8A6424">wellpeak.com.mx</a></p>
+<p style="font-size:12px;color:#6B6253">Recibes este correo porque solicitaste la guía en wellpeak.com.mx. Si no fuiste tú, puedes ignorarlo.</p></div>`;
+    const envio = await ses({
+      FromEmailAddress: DESDE,
+      Destination: { ToAddresses: [correo] },
+      ReplyToAddresses: PARA.slice(0, 1),
+      Content: { Simple: {
+        Subject: { Data: "Tu guía práctica: Jornada 2027", Charset: "UTF-8" },
+        Body: { Text: { Data: texto, Charset: "UTF-8" }, Html: { Data: html, Charset: "UTF-8" } },
+        Attachments: [{ RawContent: pdf, FileName: "guia-jornada-2027.pdf", ContentType: "application/pdf", ContentDisposition: "ATTACHMENT", ContentTransferEncoding: "BASE64" }]
+      } }
+    });
+    console.log(`Guía aceptada por SES: ${(envio && envio.MessageId) || "sin id"}`);
+    return true;
+  } catch (e) {
+    console.error("No se pudo enviar la guía:", e && e.message);
+    return false;
+  }
+}
 
 function responder(res, code, obj, origen) {
   const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
@@ -97,7 +143,8 @@ const server = http.createServer((req, res) => {
         Content: { Simple: { Subject: { Data: asunto, Charset: "UTF-8" }, Body: { Text: { Data: texto, Charset: "UTF-8" }, Html: { Data: htmlCorreo, Charset: "UTF-8" } } } }
       });
       console.log(`Correo aceptado por SES: ${(envio && envio.MessageId) || "sin id"} · interés: ${interes.join(", ").replace(/\s+/g, " ") || "-"}`);
-      return responder(res, 200, { ok: true }, origen);
+      const guiaEnviada = interes.includes("jornada-2027") ? await enviarGuia(f.correo) : false;
+      return responder(res, 200, { ok: true, guia: guiaEnviada }, origen);
     } catch (e) {
       console.error("Error al enviar con SES:", e && e.message);
       return responder(res, 502, { error: "No pudimos enviar tu solicitud en este momento. Intenta más tarde." }, origen);

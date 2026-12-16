@@ -111,9 +111,12 @@
         sitio_web: v("sitio_web"), interes: [f.getAttribute("data-registro")], acepto: true
       };
       fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); })
-        .then(function () {
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
+        .then(function (res) {
           f.hidden = true;
+          /* "Te enviamos la guía" solo se muestra si el servidor confirma el envío */
+          var aviso = document.querySelector("[data-guia-enviada]");
+          if (aviso) aviso.hidden = !res.guia;
           var ok = document.querySelector(f.getAttribute("data-ok"));
           if (ok) { ok.hidden = false; ok.setAttribute("tabindex", "-1"); ok.focus(); }
         })

@@ -35,10 +35,8 @@ window.WELLPEAK_CONFIG = {
     folleto:    "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/folleto-programas-pulse.pdf",      // descargas/folleto-programas-pulse.pdf
     proceso:    "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/proceso-wellpeak.pdf",      // descargas/proceso-wellpeak.pdf
     infografia: "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/infografia-proceso-wellpeak.pdf",      // descargas/infografia-proceso-wellpeak.pdf
-    /* Guía de 10 puntos (jornada-2027.html). Vacía = el botón de descarga se oculta.
-       Cuando el PDF esté en S3, poner:
-       "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/guia-jornada-2027.pdf" */
-    guia2027:   ""
+    /* Guía de 10 puntos (jornada-2027.html). Vacía = el botón de descarga se oculta. */
+    guia2027:   "https://pulse-wellpeak-recursos.s3.amazonaws.com/descargas/guia-jornada-2027.pdf"
   },
 
   /* Carrusel de campañas (debajo del menú de index.html).
